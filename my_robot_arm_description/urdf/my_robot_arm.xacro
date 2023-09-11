@@ -1,0 +1,251 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro" name="my_robot_arm">
+    
+    <link name="world">
+    </link>
+
+    <link name="base_link">
+        <visual>
+            <geometry>
+                <mesh filename="package://my_robot_arm_description/meshes/base.dae" scale="1.0 1.0 1.0"/>
+            </geometry>
+        </visual>
+
+        <collision>
+            <geometry>
+                <mesh filename="package://my_robot_arm_description/meshes/base.dae" scale="1.0 1.0 1.0"/>
+            </geometry>
+        </collision>
+
+        <inertial>
+            <mass value="1.0"/>
+            <origin rpy="0 0 0" xyz="0 0 0.1"/>
+            <inertia ixx="0.0041666666666666675" ixy="0" ixz="0" iyy="0.0041666666666666675" iyz="0" izz="0.001666666666666667"/>
+        </inertial>
+    </link>
+
+    <joint name="world_joint" type="fixed">
+        <origin rpy="0 0 0" xyz="0 0 0" />
+        <parent link="world" />
+        <child link="base_link" />
+    </joint>
+
+
+    <link name="waist_link">
+        <visual>
+            <geometry>
+                <mesh filename="package://my_robot_arm_description/meshes/waist_joint.dae" scale="1.0 1.0 1.0"/>
+            </geometry>
+        </visual>
+
+        <collision>
+            <geometry>
+                <mesh filename="package://my_robot_arm_description/meshes/waist_joint.dae" scale="1.0 1.0 1.0"/>
+            </geometry>
+        </collision>
+
+        <inertial>
+            <mass value="0.1"/>
+            <origin rpy="0 0 0" xyz="0 0 0"/>
+            <inertia ixx="4.036458333333334e-05" ixy="0" ixz="0" iyy="4.036458333333334e-05" iyz="0" izz="7.03125e-05"/>
+        </inertial>
+    </link>
+
+
+
+    <joint name="base_link_joint" type="revolute">
+        <origin rpy="0 0 0" xyz="0 0 0.2" />
+        <parent link="base_link" />
+        <child link="waist_link" />
+        <axis xyz="0 0 1" />
+        <limit lower="-1.57" upper="1.57" effort="1000.0" velocity="1.0" />
+        <dynamics damping="10.0" friction="1.0"/>
+    </joint>
+
+
+
+    <link name="shoulder_link">
+        <visual>
+            <geometry>
+                <mesh filename="package://my_robot_arm_description/meshes/generic_joint.dae" scale="1.0 1.0 1.0"/>
+            </geometry>
+        </visual>
+
+        <collision>
+            <geometry>
+                <mesh filename="package://my_robot_arm_description/meshes/generic_joint.dae" scale="1.0 1.0 1.0"/>
+            </geometry>
+        </collision>
+
+        <inertial>
+            <mass value="0.05"/>
+            <origin rpy="0 0 0" xyz="0 0 0"/>
+            <inertia ixx="8.932291666666668e-06" ixy="0" ixz="0" iyy="8.932291666666668e-06" iyz="0" izz="7.656250000000001e-06"/>
+        </inertial>
+    </link>
+
+
+
+    <joint name="waist_link_joint" type="revolute">
+        <origin rpy="0 0 0" xyz="0 0 0.0425" />
+        <parent link="waist_link" />
+        <child link="shoulder_link" />
+        <axis xyz="0 1 0" />
+        <limit lower="-1.57" upper="1.57" effort="1000.0" velocity="1.0" />
+        <dynamics damping="10.0" friction="1.0"/>
+    </joint>
+
+
+    <link name="upper_arm_link">
+        <visual>
+            <geometry>
+                <mesh filename="package://my_robot_arm_description/meshes/upper_arm.dae" scale="1.0 1.0 1.0"/>
+            </geometry>
+        </visual>
+
+        <collision>
+            <geometry>
+                <mesh filename="package://my_robot_arm_description/meshes/upper_arm.dae" scale="1.0 1.0 1.0"/>
+            </geometry>
+        </collision>
+
+        <inertial>
+            <mass value="0.1"/>
+            <origin rpy="0 0 0" xyz="0 0 0.2"/>
+            <inertia ixx="0.001341866666666667" ixy="0" ixz="0" iyy="0.001335466666666667" iyz="0" izz="1.0666666666666666e-05"/>
+        </inertial>
+    </link>
+
+
+
+    <joint name="shoulder_link_joint" type="fixed">
+        <origin rpy="0 0 0" xyz="0 0 0" />
+        <parent link="shoulder_link" />
+        <child link="upper_arm_link" />
+    </joint>
+
+
+
+    <link name="elbow_link">
+        <visual>
+            <geometry>
+                <mesh filename="package://my_robot_arm_description/meshes/generic_joint.dae" scale="1.0 1.0 1.0"/>
+            </geometry>
+        </visual>
+
+        <collision>
+            <geometry>
+                <mesh filename="package://my_robot_arm_description/meshes/generic_joint.dae" scale="1.0 1.0 1.0"/>
+            </geometry>
+        </collision>
+
+        <inertial>
+            <mass value="0.05"/>
+            <origin rpy="0 0 0" xyz="0 0 0"/>
+            <inertia ixx="8.932291666666668e-06" ixy="0" ixz="0" iyy="8.932291666666668e-06" iyz="0" izz="7.656250000000001e-06"/>
+        </inertial>
+    </link>
+
+
+
+    <joint name="upper_arm_link_joint" type="revolute">
+        <origin rpy="0 0 0" xyz="0 0 0.4" />
+        <parent link="upper_arm_link" />
+        <child link="elbow_link" />
+        <axis xyz="0 1 0" />
+        <limit lower="-1.57" upper="1.57" effort="1000.0" velocity="1.0" />
+        <dynamics damping="10.0" friction="1.0"/>
+    </joint>
+
+
+    <link name="lower_arm_link">
+        <visual>
+            <geometry>
+                <mesh filename="package://my_robot_arm_description/meshes/lower_arm.dae" scale="1.0 1.0 1.0"/>
+            </geometry>
+        </visual>
+
+        <collision>
+            <geometry>
+                <mesh filename="package://my_robot_arm_description/meshes/lower_arm.dae" scale="1.0 1.0 1.0"/>
+            </geometry>
+        </collision>
+
+        <inertial>
+            <mass value="0.1"/>
+            <origin rpy="0 0 0" xyz="0 0 0.2"/>
+            <inertia ixx="0.001341866666666667" ixy="0" ixz="0" iyy="0.001335466666666667" iyz="0" izz="1.0666666666666666e-05"/>
+        </inertial>
+    </link>
+
+
+
+    <joint name="elbow_link_joint" type="fixed">
+        <origin rpy="0 0 0" xyz="0 0 0" />
+        <parent link="elbow_link" />
+        <child link="lower_arm_link" />
+    </joint>
+
+
+    <link name="wrist_link">
+        <visual>
+            <geometry>
+                <mesh filename="package://my_robot_arm_description/meshes/generic_joint.dae" scale="1.0 1.0 1.0"/>
+            </geometry>
+        </visual>
+
+        <collision>
+            <geometry>
+                <mesh filename="package://my_robot_arm_description/meshes/generic_joint.dae" scale="1.0 1.0 1.0"/>
+            </geometry>
+        </collision>
+
+        <inertial>
+            <mass value="0.05"/>
+            <origin rpy="0 0 0" xyz="0 0 0"/>
+            <inertia ixx="8.932291666666668e-06" ixy="0" ixz="0" iyy="8.932291666666668e-06" iyz="0" izz="7.656250000000001e-06"/>
+        </inertial>
+    </link>
+
+
+
+    <joint name="lower_arm_link_joint" type="revolute">
+        <origin rpy="0 0 0" xyz="0 0 0.3" />
+        <parent link="lower_arm_link" />
+        <child link="wrist_link" />
+        <axis xyz="0 1 0" />
+        <limit lower="-1.57" upper="1.57" effort="1000.0" velocity="1.0" />
+        <dynamics damping="10.0" friction="1.0"/>
+    </joint>
+
+
+    <link name="ee_link">
+        <visual>
+            <geometry>
+                <mesh filename="package://my_robot_arm_description/meshes/ee.dae" scale="1.0 1.0 1.0"/>
+            </geometry>
+        </visual>
+
+        <collision>
+            <geometry>
+                <mesh filename="package://my_robot_arm_description/meshes/ee.dae" scale="1.0 1.0 1.0"/>
+            </geometry>
+        </collision>
+
+        <inertial>
+            <mass value="0.1"/>
+            <origin rpy="0 0 0" xyz="0 0 0.2"/>
+            <inertia ixx="0.001341866666666667" ixy="0" ixz="0" iyy="0.001335466666666667" iyz="0" izz="1.0666666666666666e-05"/>
+        </inertial>
+    </link>
+
+
+
+    <joint name="wrist_link_joint" type="fixed">
+        <origin rpy="0 0 0" xyz="0 0 0" />
+        <parent link="wrist_link" />
+        <child link="ee_link" />
+    </joint>
+
+
+</robot>
